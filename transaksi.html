@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHSTOCK - Transaksi</title>
+    <meta name="description" content="Halaman transaksi penjualan toko perlengkapan komputer TECHSTOCK.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="layout">
+
+        <!-- ===== Sidebar ===== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="logo">TS</div>
+                <div class="brand-text">
+                    <h1>TECHSTOCK</h1>
+                    <small>COMPUTER STORE</small>
+                </div>
+            </div>
+            <nav>
+                <a href="index.html" class="nav-item">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="produk.html" class="nav-item">
+                    <span class="icon">📦</span> Produk
+                </a>
+                <a href="transaksi.html" class="nav-item active">
+                    <span class="icon">🛒</span> Transaksi
+                    <span id="badgeKeranjang" class="badge tersedia" style="margin-left:auto;display:none;">0</span>
+                </a>
+                <a href="laporan.html" class="nav-item">
+                    <span class="icon">📄</span> Laporan
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                &copy; 2026 TECHSTOCK<br>
+                UAS Pemrograman Web 1
+            </div>
+        </aside>
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+        <!-- ===== Main ===== -->
+        <div class="main">
+
+            <header class="topbar">
+                <button class="hamburger" id="btnSidebar" aria-label="Toggle menu">☰</button>
+                <div>
+                    <span class="page-title">Transaksi Penjualan</span>
+                    <span class="page-sub">Pilih produk, hitung pembayaran, selesaikan transaksi</span>
+                </div>
+                <div class="topbar-right">
+                    <div class="user-chip">
+                        <div class="avatar">A</div>
+                        <span class="name">Admin Toko</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content">
+
+                <!-- Area Alert -->
+                <div id="areaAlertTrx"></div>
+
+                <!-- Grid 2 kolom: Produk + Keranjang -->
+                <section class="trx-grid">
+
+                    <!-- Kolom Kiri: Daftar Produk -->
+                    <article class="panel">
+                        <div class="panel-header">
+                            <h2>🛍️ Pilih Produk</h2>
+                            <span class="panel-sub">Klik produk untuk menambah ke keranjang</span>
+                        </div>
+                        <div class="toolbar">
+                            <div class="search-box">
+                                <input type="text" id="cariProdukTrx" placeholder="Cari produk...">
+                            </div>
+                            <select id="filterKategoriTrx" aria-label="Filter Kategori">
+                                <option value="">Semua Kategori</option>
+                            </select>
+                        </div>
+                        <div class="panel-body">
+                            <div class="trx-product-list" id="daftarProdukTrx">
+                                <!-- Diisi oleh transaksi.js -->
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Kolom Kanan: Keranjang + Pembayaran -->
+                    <article class="panel">
+                        <div class="panel-header">
+                            <h2>🛒 Keranjang Belanja</h2>
+                            <button class="btn btn-ghost btn-sm" id="btnKosongKan" style="margin-left:auto;">
+                                🗑 Kosongkan
+                            </button>
+                        </div>
+                        <div class="panel-body">
+                            <!-- Tabel Keranjang -->
+                            <div class="table-wrap" style="max-height:300px; overflow-y:auto;">
+                                <table class="cart-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Produk</th>
+                                            <th>Harga</th>
+                                            <th class="text-center">Qty</th>
+                                            <th>Subtotal</th>
+                                            <th class="text-center">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="keranjangBody">
+                                        <!-- Diisi oleh transaksi.js -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Ringkasan Total -->
+                            <div class="payment-summary" id="areaTotal" style="display:none;">
+                                <div class="ps-row total">
+                                    <span class="ps-label">Total Belanja</span>
+                                    <span class="ps-value" id="txtTotal">Rp 0</span>
+                                </div>
+                            </div>
+
+                            <!-- Input Pembayaran -->
+                            <div class="payment-summary" id="areaBayar" style="display:none;">
+                                <div class="ps-row" style="margin-bottom:6px;">
+                                    <span class="ps-label">Uang Pembayaran</span>
+                                </div>
+                                <input type="number" id="inputBayar" class="kembalian-box"
+                                       placeholder="Masukkan nominal uang (Rp)" min="0">
+                                <span class="form-error" id="errBayar" style="margin-top:6px;"></span>
+
+                                <div class="ps-row kembalian" style="margin-top:10px;">
+                                    <span class="ps-label">Uang Kembalian</span>
+                                    <span class="ps-value" id="txtKembalian">Rp 0</span>
+                                </div>
+                            </div>
+
+                            <!-- Tombol Proses -->
+                            <button class="btn btn-success btn-block" id="btnProsesTransaksi"
+                                    style="margin-top:14px;" disabled>
+                                ✅ Proses Transaksi
+                            </button>
+                        </div>
+                    </article>
+
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ===== Modal Struk Hasil Transaksi ===== -->
+    <div class="modal-overlay" id="modalStruk">
+        <div class="modal" role="dialog">
+            <div class="modal-header">
+                <h3>Struk Transaksi</h3>
+                <button class="modal-close" id="btnTutupStruk" aria-label="Tutup">&times;</button>
+            </div>
+            <div id="isiStruk">
+                <!-- Diisi oleh transaksi.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Script ===== -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/transaksi.js"></script>
+</body>
+</html>

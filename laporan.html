@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHSTOCK - Laporan</title>
+    <meta name="description" content="Halaman laporan penjualan dan riwayat transaksi toko perlengkapan komputer TECHSTOCK.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="layout">
+
+        <!-- ===== Sidebar ===== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="logo">TS</div>
+                <div class="brand-text">
+                    <h1>TECHSTOCK</h1>
+                    <small>COMPUTER STORE</small>
+                </div>
+            </div>
+            <nav>
+                <a href="index.html" class="nav-item">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="produk.html" class="nav-item">
+                    <span class="icon">📦</span> Produk
+                </a>
+                <a href="transaksi.html" class="nav-item">
+                    <span class="icon">🛒</span> Transaksi
+                    <span id="badgeKeranjang" class="badge tersedia" style="margin-left:auto;display:none;">0</span>
+                </a>
+                <a href="laporan.html" class="nav-item active">
+                    <span class="icon">📄</span> Laporan
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                &copy; 2026 TECHSTOCK<br>
+                UAS Pemrograman Web 1
+            </div>
+        </aside>
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+        <!-- ===== Main ===== -->
+        <div class="main">
+
+            <header class="topbar">
+                <button class="hamburger" id="btnSidebar" aria-label="Toggle menu">☰</button>
+                <div>
+                    <span class="page-title">Laporan Penjualan</span>
+                    <span class="page-sub">Riwayat transaksi &amp; produk terjual</span>
+                </div>
+                <div class="topbar-right">
+                    <div class="user-chip">
+                        <div class="avatar">A</div>
+                        <span class="name">Admin Toko</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content">
+
+                <!-- Ringkasan Laporan -->
+                <section class="report-summary">
+                    <article class="stat-card navy">
+                        <div class="stat-icon">🧾</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Total Transaksi</div>
+                            <div class="stat-value" id="statTotalTransaksi">0</div>
+                            <div class="stat-sub">Transaksi tersimpan</div>
+                        </div>
+                    </article>
+
+                    <article class="stat-card green">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Total Pendapatan</div>
+                            <div class="stat-value" id="statTotalPendapatan">Rp 0</div>
+                            <div class="stat-sub">Penjualan kotor</div>
+                        </div>
+                    </article>
+
+                    <article class="stat-card cyan">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Produk Terjual</div>
+                            <div class="stat-value" id="statTotalItemTerjual">0 unit</div>
+                            <div class="stat-sub">Total unit terjual</div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Tabel Riwayat Transaksi -->
+                <section class="panel">
+                    <div class="panel-header">
+                        <h2>📋 Riwayat Transaksi</h2>
+                        <button class="btn btn-danger btn-sm" id="btnResetTransaksi" style="margin-left:auto;">
+                            🗑 Reset Riwayat
+                        </button>
+                    </div>
+                    <div class="panel-body no-pad">
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID Transaksi</th>
+                                        <th>Tanggal</th>
+                                        <th class="text-center">Item</th>
+                                        <th class="text-right">Total</th>
+                                        <th class="text-right">Bayar</th>
+                                        <th class="text-right">Kembalian</th>
+                                        <th class="text-center">Detail</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabelRiwayatBody">
+                                    <!-- Diisi oleh laporan.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Produk Terlaris -->
+                <section class="panel">
+                    <div class="panel-header">
+                        <h2>🏆 Produk Terlaris</h2>
+                        <span class="panel-sub">5 produk dengan qty terjual terbanyak</span>
+                    </div>
+                    <div class="panel-body" id="produkTerlaris">
+                        <!-- Diisi oleh laporan.js -->
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ===== Script ===== -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/laporan.js"></script>
+</body>
+</html>

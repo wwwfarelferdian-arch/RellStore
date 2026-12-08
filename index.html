@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHSTOCK - Dashboard</title>
+    <meta name="description" content="Aplikasi pengelolaan inventaris dan penjualan toko perlengkapan komputer TECHSTOCK.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Layout utama: Sidebar + Main -->
+    <div class="layout">
+
+        <!-- ===== Sidebar Navigasi ===== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="logo">TS</div>
+                <div class="brand-text">
+                    <h1>TECHSTOCK</h1>
+                    <small>COMPUTER STORE</small>
+                </div>
+            </div>
+            <nav>
+                <a href="index.html" class="nav-item active">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="produk.html" class="nav-item">
+                    <span class="icon">📦</span> Produk
+                </a>
+                <a href="transaksi.html" class="nav-item">
+                    <span class="icon">🛒</span> Transaksi
+                    <span id="badgeKeranjang" class="badge tersedia" style="margin-left:auto;display:none;">0</span>
+                </a>
+                <a href="laporan.html" class="nav-item">
+                    <span class="icon">📄</span> Laporan
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                &copy; 2026 TECHSTOCK<br>
+                UAS Pemrograman Web 1
+            </div>
+        </aside>
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+        <!-- ===== Main Content ===== -->
+        <div class="main">
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <button class="hamburger" id="btnSidebar" aria-label="Toggle menu">☰</button>
+                <div>
+                    <span class="page-title">Dashboard</span>
+                    <span class="page-sub">Ringkasan kondisi toko perlengkapan komputer</span>
+                </div>
+                <div class="topbar-right">
+                    <div class="user-chip">
+                        <div class="avatar">A</div>
+                        <span class="name">Admin Toko</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Konten -->
+            <main class="content">
+
+                <!-- Sambutan -->
+                <section class="panel" style="background: linear-gradient(135deg, var(--navy-800), var(--navy-700)); color: var(--gray-100);">
+                    <div class="panel-body">
+                        <h2 style="color: var(--white); font-size: 20px; margin-bottom: 4px;">Selamat datang kembali, Admin 👋</h2>
+                        <p style="color: var(--gray-300); font-size: 13px;">
+                            Berikut ringkasan kondisi toko TECHSTOCK hari ini. Pantau stok produk, lakukan transaksi penjualan, dan tinjau laporan penjualan dari sidebar di sebelah kiri.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Kartu Statistik Utama -->
+                <section class="stat-grid">
+                    <article class="stat-card blue">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Total Produk</div>
+                            <div class="stat-value" id="statTotalProduk">0</div>
+                            <div class="stat-sub">Jenis produk terdaftar</div>
+                        </div>
+                    </article>
+
+                    <article class="stat-card cyan">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Total Stok</div>
+                            <div class="stat-value" id="statTotalStok">0</div>
+                            <div class="stat-sub">Jumlah unit tersedia</div>
+                        </div>
+                    </article>
+
+                    <article class="stat-card amber">
+                        <div class="stat-icon">⚠️</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Perlu Restock</div>
+                            <div class="stat-value" id="statPerluRestock">0</div>
+                            <div class="stat-sub">Stok menipis &amp; habis</div>
+                        </div>
+                    </article>
+
+                    <article class="stat-card green">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Total Pendapatan</div>
+                            <div class="stat-value" id="statTotalPendapatan">Rp 0</div>
+                            <div class="stat-sub">Dari semua transaksi</div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Kartu Statistik Tambahan -->
+                <section class="stat-grid">
+                    <article class="stat-card navy">
+                        <div class="stat-icon">🧾</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Total Transaksi</div>
+                            <div class="stat-value" id="statTotalTransaksi">0</div>
+                            <div class="stat-sub">Transaksi tersimpan</div>
+                        </div>
+                    </article>
+
+                    <article class="stat-card red">
+                        <div class="stat-icon">⛔</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Stok Habis</div>
+                            <div class="stat-value" id="statStokHabis">0</div>
+                            <div class="stat-sub">Produk tidak tersedia</div>
+                        </div>
+                    </article>
+
+                    <article class="stat-card amber">
+                        <div class="stat-icon">📉</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Stok Menipis</div>
+                            <div class="stat-value" id="statStokMenipis">0</div>
+                            <div class="stat-sub">Stok ≤ 5 unit</div>
+                        </div>
+                    </article>
+
+                    <article class="stat-card green">
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Status Toko</div>
+                            <div class="stat-value" style="font-size:18px;">AKTIF</div>
+                            <div class="stat-sub">Sistem siap digunakan</div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Dua Panel Sejajar: Stok Perlu Restock + Transaksi Terbaru -->
+                <section style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;" class="trx-grid">
+
+                    <!-- Panel: Produk Perlu Restock -->
+                    <article class="panel">
+                        <div class="panel-header">
+                            <h2>⚠️ Produk Perlu Restock</h2>
+                            <span class="panel-sub">Stok menipis &amp; habis</span>
+                        </div>
+                        <div class="panel-body no-pad">
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Nama Produk</th>
+                                            <th>Kategori</th>
+                                            <th class="text-center">Stok</th>
+                                            <th class="text-center">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabelStokMenipisBody">
+                                        <!-- Diisi oleh script.js -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Panel: Transaksi Terbaru -->
+                    <article class="panel">
+                        <div class="panel-header">
+                            <h2>🧾 Transaksi Terbaru</h2>
+                            <span class="panel-sub">5 transaksi terakhir</span>
+                        </div>
+                        <div class="panel-body no-pad">
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID Transaksi</th>
+                                            <th>Tanggal</th>
+                                            <th class="text-center">Item</th>
+                                            <th class="text-right">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabelTransaksiTerbaruBody">
+                                        <!-- Diisi oleh script.js -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- Akses Cepat -->
+                <section class="panel">
+                    <div class="panel-header">
+                        <h2>⚡ Akses Cepat</h2>
+                        <span class="panel-sub">Mulai operasional toko</span>
+                    </div>
+                    <div class="panel-body" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap:14px;">
+                        <a href="produk.html" class="btn btn-primary btn-block" style="padding:14px;">📦 Kelola Produk</a>
+                        <a href="transaksi.html" class="btn btn-success btn-block" style="padding:14px;">🛒 Mulai Transaksi</a>
+                        <a href="laporan.html" class="btn btn-warning btn-block" style="padding:14px;">📄 Lihat Laporan</a>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ===== Script ===== -->
+    <!-- jQuery dari CDN (dipakai untuk toggle sidebar) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Script utama (shared + dashboard) -->
+    <script src="js/script.js"></script>
+</body>
+</html>
